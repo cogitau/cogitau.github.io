@@ -205,7 +205,7 @@ video { visibility: hidden; } video.live { visibility: visible; } .hold { opacit
 .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; } .cmp:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
 .tries li { border-top: 1px solid var(--line); } .tries li:last-child { border-bottom: 1px solid var(--line); } .tries button { display: grid; grid-template-rows: auto 0fr; width: 100%; padding: 16px 0 17px; transition: grid-template-rows .45s cubic-bezier(.3, 0, .15, 1); } .tries [aria-pressed="true"] { grid-template-rows: auto 1fr; }      /* a list of names; only the one that is showing has words */
 .tries b { font-size: 1.6rem; line-height: 1.1; opacity: .62; transition: opacity .3s; } .tries :is(button:hover, [aria-pressed="true"]) b { opacity: 1; }
-.tries span { min-height: 0; overflow: hidden; visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s; } .tries [aria-pressed="true"] span { visibility: visible; opacity: 1; transition: opacity .5s .15s; } .tries i { display: block; padding-top: 9px; line-height: 1.45; text-wrap: pretty; }
+.tries span { min-height: 0; overflow: hidden; visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s; } .tries [aria-pressed="true"] span { visibility: visible; opacity: 1; transition: opacity .5s .15s; } .tries i { display: block; padding-top: 9px; font-style: normal; line-height: 1.45; text-wrap: pretty; }
 footer .in { padding: clamp(64px, 8vw, 120px) 0 44px; color: var(--soft); }
 
 /* ---------- smaller wide windows: the first project across the page, the other two beside each other under it ---------- */
@@ -232,9 +232,10 @@ footer .in { padding: clamp(64px, 8vw, 120px) 0 44px; color: var(--soft); }
 @media (max-width: 760px), (max-height: 520px) {
   .in { max-width: 46rem; margin-inline: max(var(--edge), (100% - 46rem) / 2); } .two { display: block; } .grid { display: block; } .proj + .proj { margin-top: 16px; }
   .text.text.text, .proj:not(:first-child) .text.text { display: block; padding: 17px 20px 21px; } .text.text h3, .proj:not(:first-child) .text h3 { font-size: 1.9rem; } .text.text p, .proj:not(:first-child) .text p { margin: 6px 0 0; font-size: 1.0625rem; line-height: 1.5; } .text .watch.watch { display: inline-block; margin-top: 15px; padding: 11px 20px 12px; font-size: inherit; } .text .soon.soon { display: inline-block; margin-top: 15px; padding: 0; font-size: .9375rem; }
-  .tries { margin-top: 20px; } .tries i { min-height: calc(9px + 3 * 1.45em); }                /* every note takes three lines, so the page does not jump when another one opens */
+  .tries { margin-top: 20px; } .tries i { min-height: calc(9px + 3 * 1.45em); }                /* every text takes the same number of lines (the most any of them needs at this width), so the page does not jump when another one opens */
 }
-@media (max-width: 374px) { .tries i { min-height: calc(9px + 4 * 1.45em); } }
+@media (max-width: 539px) { .tries i { min-height: calc(9px + 4 * 1.45em); } }
+@media (max-width: 374px) { .tries i { min-height: calc(9px + 5 * 1.45em); } }
 /* ---------- a phone on its side ---------- */
 @media (max-height: 520px) and (min-aspect-ratio: 5/4) {
   .bar { top: 4px; } .tell { top: 54%; } .tale .line h2 { font-size: min(4.2vw, 9svh); } .tale .line p { margin-top: 6px; font-size: clamp(.8125rem, 3.7svh, 1rem); line-height: 1.4; } .tale .words { width: 35.5vw; } .next { height: 40px; margin-top: 10px; font-size: .9375rem; } .play { bottom: 6px; gap: 4px; } .tale::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 56vw; background: linear-gradient(90deg, rgb(14 10 9 / .6) 62%, transparent); opacity: 0; transition: opacity .6s; pointer-events: none; } .dark.onwall .tale::before { opacity: 1; } .play p { font-size: .875rem; line-height: 1.35; } .note { height: 44px; }
@@ -286,13 +287,13 @@ const WORK = [
 
 
 const TRIES = [
-  { t: 'Pocket Bash', note: 'We added a whiteness in the eye, and now the characters seem like they belong in Five Nights at Freddy’s. It’s a little bit unsettling.',
+  { t: 'Pocket Bash', why: 'The first frog had shiny white eyes and looked a bit creepy, like something from a horror game. Now it’s made of felt with soft dark eyes, and it looks friendly.',
     was: 'bts-frog-before', now: 'bts-game-now', alt: ['a knitted green frog with big glossy white eyes', 'the frog in felt, with dark brown eyes and a lily pad for a hat'] },
-  { t: 'Try to Find the Self', note: 'The waterfall looks ugly. Either upgrade it significantly or do a different scene.',
+  { t: 'Try to Find the Self', why: 'The waterfall scene looked ugly to me, so I swapped it out. Now it’s a dark lake under a mountain, with one lit cabin.',
     was: 'bts-fall-before', now: 'bts-lake-now', alt: ['a river running over the edge of a waterfall', 'a dark lake under a mountain, with one lit cabin'] },
-  { t: 'The Thread', note: 'I think I liked the older design best. It didn’t have clothes, it was more abstract and artistic.',
+  { t: 'The Thread', why: 'At one point the people wore coats made of paint. I liked the older version better: no clothes, just simple pen strokes. It’s more abstract, so I went back to it.',
     was: 'bts-coat-before', now: 'bts-thread-now', alt: ['a person in a coat of wet red paint', 'a plain blue figure drawn in pen strokes'] },
-  { t: 'This room', note: 'There’s a lot of text, a lot going on. We don’t know what to look at.',
+  { t: 'This room', why: 'The first version had six labels on the room at once. It was a lot, and you couldn’t tell where to look. Now it’s one small room, and you look at one thing at a time.',
     was: 'bts-labels-before', now: 'bts-room-small-now', alt: ['a dark living room with six labels in it', 'the small living room at the top of this page'] }
 ];
 
@@ -418,10 +419,10 @@ root.innerHTML = `
 </section>
 <section class="work" id="work" aria-labelledby="work-title"><div class="in"><h2 id="work-title">Projects</h2><div class="grid">${WORK.map(project).join('')}</div></div></section>
 <section class="making" id="making" aria-labelledby="making-title"><div class="in">
-  <h2 id="making-title">Behind the scenes</h2><p class="sub">I made all of this with AI. These are some of the notes I gave it.</p>
+  <h2 id="making-title">Behind the scenes</h2><p class="sub">I made all of this with AI. Here are some things I didn’t like at first, and what I changed.</p>
   <div class="two">
     <div class="cmp"><img class="now" alt="" loading="lazy"><img class="was" alt="" loading="lazy"><i class="edge"></i><span class="la">Before</span><span class="lb">Now</span><input type="range" min="0" max="100" value="50" aria-label="Move the line between the two pictures"></div>
-    <ul class="tries">${TRIES.map((t, i) => `<li><button data-i="${i}" aria-pressed="${!i}"><b>${t.t}</b><span><i>“${t.note}”</i></span></button></li>`).join('')}</ul>
+    <ul class="tries">${TRIES.map((t, i) => `<li><button data-i="${i}" aria-pressed="${!i}"><b>${t.t}</b><span><i>${t.why}</i></span></button></li>`).join('')}</ul>
   </div></div></section>
 <footer><div class="in"><span>${NAME}</span></div></footer>`;
 

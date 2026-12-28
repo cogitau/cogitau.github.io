@@ -331,7 +331,7 @@ const BIO = 'I’m a software engineer at LinkedIn. Outside of work I’m into s
 /* The projects, in the order they are shown. "clip" is a short silent loop in media/, with the picture it starts from ("from" seconds in) beside it. */
 const WORK = [
   { clip: 'self', t: 'Try to Find the Self', d: 'An interactive film where you go looking for the person behind your eyes.',
-    alt: 'Thousands of starlings turning over a marsh at sunset.', mins: 7, u: 'try-to-find-the-self/' },
+    alt: 'A small wooden lost and found with its red shutter down, in the rain at dusk.', mins: 5, u: 'try-to-find-the-self/' },
   { clip: 'thread', t: 'The Thread', d: 'A film about loving someone you can never be sure of.',
     alt: 'A red umbrella held over a blue figure in the rain, drawn in thread-like strokes.', mins: 4, u: 'the-thread/' },
   { clip: 'game', from: .75, t: 'Pocket Bash', d: 'A party game for 2 to 16, on one TV and everyone’s phones.',
@@ -342,8 +342,6 @@ const WORK = [
 const TRIES = [
   { t: 'Pocket Bash', why: 'The first frog had shiny white eyes and looked a bit creepy, like something from a horror game. Now it’s made of felt with soft dark eyes, and it looks friendly.',
     was: 'bts-frog-before', now: 'bts-game-now', alt: ['a knitted green frog with big glossy white eyes', 'the frog in felt, with dark brown eyes and a lily pad for a hat'] },
-  { t: 'Try to Find the Self', why: 'The waterfall scene looked ugly to me, so I swapped it out. Now it’s a dark lake under a mountain, with one lit cabin.',
-    was: 'bts-fall-before', now: 'bts-lake-now', alt: ['a river running over the edge of a waterfall', 'a dark lake under a mountain, with one lit cabin'] },
   { t: 'The Thread', why: 'At one point the people wore coats made of paint. I liked the older version better: no clothes, just simple pen strokes. It’s more abstract, so I went back to it.',
     was: 'bts-coat-before', now: 'bts-thread-now', alt: ['a person in a coat of wet red paint', 'a plain blue figure drawn in pen strokes'] },
   { t: 'This room', why: 'The first version had six labels on the room at once. It was a lot, and you couldn’t tell where to look. Now it’s one small room, and you look at one thing at a time.',
@@ -351,7 +349,7 @@ const TRIES = [
 ];
 
 /* What was wrong and what it is now, short enough to stand beside the picture when Code is open. Same order as TRIES. */
-const SHORT = ['The first frog had shiny white eyes and looked a bit creepy. Now it’s made of felt with soft dark eyes.', 'The waterfall scene looked ugly to me. Now it’s a dark lake under a mountain, with one lit cabin.', 'The people wore coats made of paint. I liked the older version better: just simple pen strokes.', 'The first version had six labels on the room at once. Now you look at one thing at a time.'];
+const SHORT = ['The first frog had shiny white eyes and looked a bit creepy. Now it’s made of felt with soft dark eyes.', 'The people wore coats made of paint. I liked the older version better: just simple pen strokes.', 'The first version had six labels on the room at once. Now you look at one thing at a time.'];
 
 /* The stops in the room, in order, with the only words each one gets. They have everyday names, never a job title. more: the link at the end of the sentence, and where it goes. */
 const PARTS = [

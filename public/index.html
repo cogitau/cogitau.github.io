@@ -271,8 +271,9 @@ footer .in { padding: clamp(calc(64 * var(--u)), 8vw, calc(120 * var(--u))) 0 ca
 
 /* Look closer, open over the page (look.js) */
 html.looking { overflow: hidden; } .looking :is(.say, .links, .close, .times) { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
-.look { position: fixed; inset: 0; z-index: 30; overflow: hidden; } .look.closing { pointer-events: none; }
-.look iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; background: #c1b9ac; color-scheme: light; } .look.open iframe { opacity: 1; }
+/* clip, not only hidden: the light in it is larger than the screen, and Safari would scroll the whole box to a button inside the frame */
+.look { position: fixed; inset: 0; z-index: 30; overflow: hidden; overflow: clip; } .look.open { background: var(--under, #f3e8d5); } .look.closing { pointer-events: none; }   /* --under: the colour of what is open, which an iPhone also puts behind its own bars */
+.look iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; background: var(--under, #c1b9ac); color-scheme: light; } .look.open iframe { opacity: 1; }
 .look i { position: absolute; left: calc(-100 * var(--u)); top: calc(-100 * var(--u)); width: calc(200 * var(--u)); height: calc(200 * var(--u)); border-radius: 50%; opacity: 0; pointer-events: none; will-change: transform, opacity; background: radial-gradient(closest-side, #f3e8d5 0, #f3e8d5 58%, rgb(243 232 213 / .72) 76%, rgb(243 232 213 / 0)); }
 .look button { position: absolute; z-index: 1; top: max(calc(12 * var(--u)), env(safe-area-inset-top)); right: max(calc(16 * var(--u)), env(safe-area-inset-right)); width: calc(44 * var(--u)); height: calc(44 * var(--u)); border-radius: 50%; display: grid; place-items: center; color: var(--ink, #2a231b); background: rgb(255 255 255 / .46); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s, background .4s, color .4s; }
 .look.open:not(.closing) button { opacity: 1; visibility: visible; transition: opacity .5s .3s, visibility 0s, background .4s, color .4s; } .look button:focus-visible { border-radius: 50%; }
@@ -1372,7 +1373,7 @@ function openLook() {
   if (!calm.matches) { goal.set(stop('lamp')); wake(); }
   Promise.all([lampLight(me.light, state.slice(), false), me.ready]).then(() => {
     if (look_ !== me || me.closing) return; box.classList.add('open'); me.frame.focus();
-    me.light.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm.matches ? 220 : 800, easing: 'ease', fill: 'forwards' });
+    me.light.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm.matches ? 220 : 800, easing: 'ease', fill: 'forwards' }).finished.then(() => { if (!me.closing) me.light.style.display = 'none'; }, () => {});   // gone, not only clear: an iPhone would go on colouring its bars like it
   });
 }
 
@@ -1381,7 +1382,7 @@ function closeLook(byBrowser) {
   if (!byBrowser && me.pushed && location.hash === '#look') { history.back(); setTimeout(() => look_ === me && closeLook(true), 500); return; }
   me.closing = true; me.box.classList.add('closing');
   if (location.hash === '#look') try { history.replaceState(null, '', location.pathname + location.search); } catch {}
-  me.light.getAnimations().forEach(a => a.cancel());
+  me.light.style.display = ''; me.light.getAnimations().forEach(a => a.cancel());
   const full = `translate(${innerWidth / 2}px, ${innerHeight / 2}px) scale(${Math.hypot(innerWidth, innerHeight) / 55})`, from = me.box.classList.contains('open') ? 0 : 1;
   me.light.animate([{ transform: full, opacity: from }, { transform: full, opacity: 1 }], { duration: calm.matches ? 180 : 380, easing: 'ease', fill: 'both' }).finished.catch(() => {}).then(async () => {
     me.frame.remove(); document.documentElement.classList.remove('looking');
@@ -1393,7 +1394,7 @@ function closeLook(byBrowser) {
 
 addEventListener('message', e => {
   const me = look_; if (!me || !e.data?.look || e.source !== me.frame.contentWindow) return;
-  if (e.data.look === 'ready') me.arrived(); else if (e.data.look === 'dark') me.box.classList.toggle('dark', !!e.data.on); else if (e.data.look === 'close') closeLook();
+  if (e.data.look === 'ready') me.arrived(); else if (e.data.look === 'dark') { me.box.classList.toggle('dark', !!e.data.on); if (/^(#|rgb)[\w(),.% ]+$/.test(e.data.page || '')) me.box.style.setProperty('--under', e.data.page); } else if (e.data.look === 'close') closeLook();
 });
 addEventListener('keydown', e => { if (!look_ || e.key !== 'Escape') return; e.stopImmediatePropagation(); e.preventDefault(); closeLook(); }, true);
 addEventListener('hashchange', () => { if (look_ && location.hash !== '#look') closeLook(true); });
